@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <title>Colección de espíritus · Fortnite</title>
+  <meta name="description" content="Consulta cuántos espíritus tienes, su nivel, su progreso y su maestría.">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">✦</span> Espíritus<span class="brand-game">/ Fortnite</span></a>
+      <button id="source" type="button" class="button secondary">Consultar cuenta</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="kicker"><span aria-hidden="true"></span> RASTREADOR DE COLECCIÓN</p>
+        <h1 id="title">Colección de<br><em>espíritus.</em></h1>
+        <p class="intro">Consulta cuáles tienes, cuánto les falta para subir y cuáles ya alcanzaron la maestría.</p>
+        <div class="hero-actions">
+          <button id="connect" type="button" class="button primary">Consultar con Epic</button>
+          <button id="manual" type="button" class="button secondary">Mi registro manual</button>
+        </div>
+      </div>
+      <div class="art" aria-hidden="true">
+        <i class="orbit orbit-one"></i><i class="orbit orbit-two"></i><i class="orbit orbit-three"></i>
+        <span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span>
+        <div class="crystal"><i></i></div>
+      </div>
+    </section>
+
+    <div class="context"><p id="source-label" role="status">Vista de ejemplo</p><button id="demo" type="button" class="text-button" hidden>Ver ejemplo</button></div>
+    <dl class="stats" aria-label="Resumen de la colección">
+      <div><dt>Conseguidos</dt><dd id="owned">0</dd></div>
+      <div><dt>Al nivel máximo</dt><dd id="maxed">0</dd></div>
+      <div><dt>Dominados</dt><dd id="mastered">0</dd></div>
+      <div><dt>Por conseguir</dt><dd id="missing">0</dd></div>
+    </dl>
+
+    <section class="collection" aria-labelledby="collection-title">
+      <div class="section-head">
+        <h2 id="collection-title">Colección</h2>
+        <button id="add" type="button" class="button secondary" hidden>+ Añadir espíritu</button>
+      </div>
+      <div class="filters">
+        <label><span>Buscar</span><input id="search" type="search" placeholder="Nombre o variante"></label>
+        <label><span>Temporada</span><select id="season"><option value="">Todas</option></select></label>
+        <label><span>Estado</span><select id="status"><option value="">Todos</option><option value="owned">Conseguidos</option><option value="maxed">Al nivel máximo</option><option value="mastered">Dominados</option><option value="missing">Por conseguir</option></select></label>
+      </div>
+      <p id="result-count" class="result-count" aria-live="polite"></p>
+      <div id="sprites" class="cards"></div>
+    </section>
+    <footer>Proyecto de fans de Fortnite. <a href="https://www.api-fortnite.com/docs" target="_blank" rel="noopener noreferrer">Proveedor de datos ↗</a></footer>
+  </main>
+
+  <dialog id="account">
+    <div class="dialog-head"><h2>Consultar colección</h2><button class="icon close" aria-label="Cerrar" type="button">×</button></div>
+    <p>La consulta en vivo usa el servicio independiente api-fortnite.com y requiere tu propia clave del plan Pro. La clave se envía a ese servicio durante la consulta y se descarta al cerrar.</p>
+    <form id="lookup">
+      <label>Clave de api-fortnite.com<input id="key" type="password" required autocomplete="off" spellcheck="false"></label>
+      <label>Nombre de Epic <small>Solo para colecciones compartidas</small><input id="username" type="text" maxlength="64" autocomplete="off" spellcheck="false"></label>
+      <div class="dialog-actions">
+        <button type="button" id="epic" class="button primary">Continuar con Epic</button>
+        <button type="submit" id="public" class="button secondary">Buscar por nombre</button>
+      </div>
+    </form>
+    <p id="request-status" role="status"></p>
+    <div id="verification" hidden><a id="epic-link" class="button primary" target="_blank" rel="noopener noreferrer">Abrir Epic Games</a><p id="device-code"></p></div>
+    <a href="https://www.api-fortnite.com/docs" target="_blank" rel="noopener noreferrer">Información sobre la clave</a>
+  </dialog>
+
+  <dialog id="editor">
+    <div class="dialog-head"><h2 id="editor-title">Añadir espíritu</h2><button class="icon close" aria-label="Cerrar" type="button">×</button></div>
+    <form id="edit-form">
+      <label>Nombre<input name="name" required maxlength="80"></label>
+      <div class="form-pair">
+        <label>Temporada<input name="season" maxlength="50" placeholder="Ej. C7 · T5"></label>
+        <label>Variante<input name="variant" maxlength="50" placeholder="Base"></label>
+      </div>
+      <label>Estado<select name="state"><option value="owned">Conseguido</option><option value="mastered">Dominado</option><option value="missing">Por conseguir</option></select></label>
+      <div class="form-pair">
+        <label>Nivel<select name="level"><option value="">Desconocido</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+        <label>Avance al siguiente nivel (%)<input name="percent" type="number" min="0" max="99" step="1" placeholder="Ej. 50"></label>
+      </div>
+      <div class="dialog-actions"><button class="button primary" type="submit">Guardar</button><button id="remove" class="button secondary" type="button" hidden>Quitar del registro</button></div>
+      <p id="edit-status" role="status"></p>
+    </form>
+  </dialog>
+</body>
+</html>
